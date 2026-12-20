@@ -1,0 +1,47 @@
+[project]
+name = "steam-games"
+version = "0.1.0"
+description = "Exploratory analysis, cleaning and feature engineering of the Steam Games Dataset"
+readme = "README.md"
+authors = [{ name = "Avet Davtyan" }]
+requires-python = ">=3.13"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.2",
+    "pydantic>=2.14.4",
+]
+
+[project.scripts]
+steam-games = "steam_games.pipeline:main"
+
+[build-system]
+requires = ["uv_build>=0.11.26,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "jupyter>=1.1.1",
+    "nbconvert>=7.18.0",
+    "pandas-stubs>=3.1.2.261202",
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.pyright]
+include = ["src", "tests"]
+typeCheckingMode = "strict"
+enableTypeIgnoreComments = false
+# matplotlib does not fully describe its own functions, so this rule reports only library code.
+reportUnknownMemberType = false
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "ANN", "B", "TID251"]
+
+# "Any" and "cast" switch type checking off, so they are forbidden in this project.
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"typing.Any".msg = "Use a precise type or a pydantic model."
+"typing.cast".msg = "Validate the value instead of casting it."

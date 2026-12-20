@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# The raw file is 542 MB (GitHub allows 100 MB). See README.md for the download command.
+data/
